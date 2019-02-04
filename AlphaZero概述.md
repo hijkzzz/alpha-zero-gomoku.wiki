@@ -76,8 +76,9 @@ SWIG指令文件见 src/library.i
 
 
 ## 更多
-细节方面可以看一看AlphaZero的nature原文以及Tree Parallelization的论文，见参考论文，再结合代码就很容易理解了。
+数学细节可以看一看AlphaZero的nature原文以及Tree Parallelization的论文，见参考论文，再结合代码就很容易理解了。
 
+进一步提升性能可以考虑CUDA版的蒙特卡洛树搜索(6.)
 
 ## 参考论文
 
@@ -86,6 +87,7 @@ SWIG指令文件见 src/library.i
 3. Parallel Monte-Carlo Tree Search
 4. An Analysis of Virtual Loss in Parallel MCTS
 5. A Lock-free Multithreaded Monte-Carlo Tree Search Algorithm
+6. CUDA Implementation of Computer Go Game Tree Search
 
 
 
