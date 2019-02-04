@@ -59,7 +59,7 @@ AlphaZero使用了十几层残差网络作为主要结构，最后用两个1x1�
 
 **Virtual Loss**
 
-如果我们简单的把蒙特卡洛搜索并行化，那么会遇到一个问题：N个线程经常会搜索同一个节点，这样我们的并行化就失去了意义，因为搜索同一个节点意味着重复工作。所以在UCT算法中，当一个节点被一个线城访问时，我们加入一个Virtual Loss的惩罚，这样其它线城就不会选择这个节点进行搜索。
+如果我们简单的把蒙特卡洛搜索并行化，那么会遇到一个问题：N个线程经常会搜索同一个节点，这样我们的并行化就失去了意义，因为搜索同一个节点意味着重复工作。所以在UCT算法中，当一个节点被一个线程访问时，我们加入一个Virtual Loss的惩罚，这样其它线程就不会选择这个节点进行搜索。
 
 **线程池**
 
@@ -78,7 +78,7 @@ SWIG指令文件见 src/library.i
 ## 更多
 数学细节可以看一看AlphaZero的nature原文以及Tree Parallelization的论文，见参考论文，再结合代码就很容易理解了。
 
-进一步提升性能可以考虑CUDA版的蒙特卡洛树搜索(6.)
+毕竟普通CPU的核数有限，进一步提升性能可以考虑GPU版的蒙特卡洛树搜索(6.)
 
 ## 参考论文
 
@@ -87,7 +87,7 @@ SWIG指令文件见 src/library.i
 3. Parallel Monte-Carlo Tree Search
 4. An Analysis of Virtual Loss in Parallel MCTS
 5. A Lock-free Multithreaded Monte-Carlo Tree Search Algorithm
-6. CUDA Implementation of Computer Go Game Tree Search
+6. Parallel Monte Carlo Tree Search on GPU
 
 
 
