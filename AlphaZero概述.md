@@ -34,17 +34,20 @@ AlphaZero使用了十几层残差网络作为主要结构，最后用两个1x1�
 
 简单的说深度强化学习就是利用环境生成训练数据，然后通过类似监督学习的方式训练神经网络。
 
+![](imgs/self_play.png)
+
+
 比如在AlphaZero中通过蒙特卡洛树搜索自己和自己下棋，生成对应的棋谱（包括当前的局面，最后谁赢了，蒙特卡洛树模拟得到的概率，还有一些附加信息），然后利用这些棋谱训练神经网络。
 
 接下来，用新的训练好的神经网络继续进行蒙特卡洛树搜索，生成新的棋谱用于下一次训练，这样神经网络会逐渐收敛。
 
 ## KL散度
 
-KL散度是衡量对比两个分布之间的距离的
+首先我们知道，KL散度是衡量对比两个分布之间的距离的
 
 利用KL散度控制训练次数，这个是从别人的代码中学习得来的，具体的思想类似于PPO算法
 
-可以简单的理解为每次训练神经网络，增加一个约束a，即KL散度（旧网络，新网络）<= a，即控制神经网络的参数变化幅度，防止过拟合
+原理上，可以简单的理解为，增加一个约束a，即KL散度（旧网络，新网络）<= a，可控制神经网络的参数变化幅度，防止过拟合
 
 ## 并行版蒙特卡洛树搜索
 
@@ -58,9 +61,17 @@ Virtual Loss
 
 如果我们简单的把蒙特卡洛搜索并行化，那么会遇到一个问题：N个线程经常会搜索同一个节点，这样我们的并行化就失去了意义，因为搜索同一个节点意味着重复工作。所以在UCT算法中，当一个节点被一个线城访问时，我们加入一个Virtual Loss的惩罚，这样其它线城就不会选择这个节点进行搜索。
 
-## 其它
-细节方面可以看一看AlphaZero的nature原文以及Tree Parallelization的论文，再结合代码就很容易理解了。
+## 更多
+细节方面可以看一看AlphaZero的nature原文以及Tree Parallelization的论文，见参考论文，再结合代码就很容易理解了。
 
+
+## 参考论文
+
+1. Mastering the Game of Go without Human Knowledge
+2. Mastering Chess and Shogi by Self-Play with a General Reinforcement Learning Algorithm
+3. Parallel Monte-Carlo Tree Search
+4. An Analysis of Virtual Loss in Parallel MCTS
+5. A Lock-free Multithreaded Monte-Carlo Tree Search Algorithm
 
 
 
