@@ -76,8 +76,8 @@ SWIG指令文件见 src/library.i
 
 ## 注意
 蒙特卡洛树搜索预测时候多线程调用同一个GPU(LibTorch CUDA)会导致争用
-如果您的CPU足够强大
-使用CPU请修改config.py中的mcts_use_gpu为False提升MCTS运行速度
+
+如果您的CPU足够强大，使用CPU请修改config.py中的mcts_use_gpu为False提升MCTS运行速度
 
 ## 更多
 数学细节可以看一看AlphaZero的原文[1][2]以及Tree Parallelization[3]的论文，再结合代码就很容易理解了。
