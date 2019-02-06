@@ -79,6 +79,10 @@ SWIG指令文件见 src/library.i
 
 普通CPU的核数有限，进一步提升性能可以考虑GPU版的蒙特卡洛树搜索[6]
 
+## 还没有解决的问题
+蒙特卡洛树搜索预测时候多线程调用同一个GPU(LibTorch CUDA)会导致争用
+测试发现和多线程用CPU预测速度差不多
+
 ## 参考论文
 
 1. Mastering the Game of Go without Human Knowledge
