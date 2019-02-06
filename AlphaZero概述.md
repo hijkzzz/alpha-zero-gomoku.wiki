@@ -81,10 +81,7 @@ SWIG指令文件见 src/library.i
 
 ## 还没有解决的问题
 蒙特卡洛树搜索预测时候多线程调用同一个GPU(LibTorch CUDA)会导致争用
-
-测试发现: 多线程调用CPU预测比GPU还快一些, 所以目前蒙特卡洛树搜索预测默认调用CPU
-
-如果需要用GPU请修改config.py中的mcts_use_gpu选项
+如果需要用CPU请修改config.py中的mcts_use_gpu选项
 
 ## 参考论文
 
