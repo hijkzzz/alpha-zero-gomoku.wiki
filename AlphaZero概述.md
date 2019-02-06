@@ -74,14 +74,15 @@ LibTorch是PyTorch的C++ API，因为我们的蒙特卡洛树搜索是用C++实�
 
 SWIG指令文件见 src/library.i
 
+## 注意
+蒙特卡洛树搜索预测时候多线程调用同一个GPU(LibTorch CUDA)会导致争用
+如果您的CPU足够强大
+使用CPU请修改config.py中的mcts_use_gpu为False提升MCTS运行速度
+
 ## 更多
 数学细节可以看一看AlphaZero的原文[1][2]以及Tree Parallelization[3]的论文，再结合代码就很容易理解了。
 
-普通CPU的核数有限，进一步提升性能可以考虑GPU版的蒙特卡洛树搜索[6]
-
-## 还没有解决的问题
-蒙特卡洛树搜索预测时候多线程调用同一个GPU(LibTorch CUDA)会导致争用
-如果需要用CPU请修改config.py中的mcts_use_gpu选项
+更快的MCTS可以考虑GPU版的蒙特卡洛树搜索[6]
 
 ## 参考论文
 
