@@ -79,6 +79,8 @@ SWIG指令文件见 src/library.i
 
 可修改config.py中的mcts_use_gpu为False使用CPU预测(没有完全测试)
 
+这个问题也许可以通过torch.cuda.streams的API解决。。。正在尝试
+
 ## 更多
 数学细节可以看一看AlphaZero的原文[1][2]以及Tree Parallelization[3]的论文，再结合代码就很容易理解了。
 
