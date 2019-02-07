@@ -69,6 +69,9 @@ AlphaZero使用了十几层的深度残差网络作为主体结构，最后用�
 
 LibTorch是PyTorch的C++ API，因为我们的蒙特卡洛树搜索是用C++实现的，所以当蒙特卡洛树搜索用到神经网络时候（即Expand这步），用C++的API可以绕开Python GIL全局锁。
 
+**CUDA Stream**
+CUDA Stream支持多个线程同时调用CUDA
+
 ## Python扩展封装
 为了方便开发，我们可以把C++实现的代码封装为Python扩展，这里使用的是SWIG这个库，只需要写一个library.i文件就能快速封装C++源码，缺点是对C++11支持一般。也可以用PyBind11来代替。
 
