@@ -72,7 +72,9 @@ LibTorch是PyTorch的C++ API，因为我们的蒙特卡洛树搜索是用C++实�
 ## 注意
 **CUDA Stream**
 
-CUDA Stream支持多个线程并发调用CUDA, 默认设置每个线程一个CUDA Stream; 如果设置MCTS为CPU工作模式则不会使用
+CUDA Stream支持多个线程并发调用CUDA, 但由于LibTorch的问题暂时没有使用，这较大的限制了并行MCTS速度
+
+如果CPU性能非常好，可以设置`mcts_use_gpu=False`
 
 ## Python扩展封装
 为了方便开发，我们可以把C++实现的代码封装为Python扩展，这里使用的是SWIG这个库，只需要写一个library.i文件就能快速封装C++源码，缺点是对C++11支持一般。也可以用PyBind11来代替。
