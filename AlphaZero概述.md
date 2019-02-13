@@ -77,7 +77,7 @@ CUDA Stream支持多个线程并发调用CUDA, 但由于LibTorch的问题没有�
 * 如果CPU性能一般，可设置`mcts_use_gpu=True`，启用2-4个线程足矣
 * 如果CPU性能非常好，可设置`mcts_use_gpu=False`，可设置多个线程
 
-一种可用的解决方法是：用一个队列合并多个预测为一个batch，便可提升GPU利用率
+一种可用的解决方法是：用一个队列合并多个预测为一个batch，便可提升GPU利用率(暂未实现)
 
 
 ## Python扩展封装
