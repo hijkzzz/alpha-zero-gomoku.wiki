@@ -5,6 +5,7 @@ AlphaZero算法已经发布了一年多了，GitHub也有各种各样的实现�
 
 ## 一图解密AlphaZero
 首先我们先了解一下AlphaZero算法的原理
+>大图链接：https://applied-data.science/static/main/res/alpha_go_zero_cheat_sheet.png
 
 ![](imgs/alphazero.png)
 
