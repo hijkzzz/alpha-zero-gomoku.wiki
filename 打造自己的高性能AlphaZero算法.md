@@ -1,9 +1,10 @@
 ## 前言
-> 项目地址：https://github.com/hijkzzz/alpha-zero-gomoku
+> 项目地址：https://github.com/hijkzzz/alpha-zero-gomoku 觉得本项目还不错的话，请点个赞支持一下...感谢
 
 AlphaZero算法已经发布了一年多了，GitHub也有各种各样的实现，有一千行Python代码单线程低性能版，也有数万行C++代码的分布式版本。但是这些实现都不能满足一般的算法爱好者的需求，即一个简单的并且单机的可运行的高性能AlphaZero算法。
 
 ## 一图解密AlphaZero
+首先我们先了解一下AlphaZero算法的原理
 
 ![](imgs/alphazero.png)
 
@@ -11,9 +12,9 @@ AlphaZero算法已经发布了一年多了，GitHub也有各种各样的实现�
 
 ## 分析
 
-![](imgs/self_play.png)
+对于Python版本的AlphaZero算法，通常受限制于GIL，过程中最耗时间的自对弈阶段（见下图）无法并行化，所以最直接的优化方式是使用C++这种高性能语言实现底层运算细节，用Python封装。
 
-对于Python版本的AlphaZero算法，通常受限制于GIL，过程中最耗时间的自对弈阶段（见上图）无法并行化，所以最直接的优化方式是使用C++这种高性能语言实现底层运算细节，用Python封装。
+![](imgs/self_play.png)
 
 ## 解决方法
 ### 线程池
