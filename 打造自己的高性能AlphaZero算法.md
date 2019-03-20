@@ -5,12 +5,15 @@ AlphaZero算法已经发布了一年多了，GitHub也有各种各样的实现�
 
 ## 一图解密AlphaZero
 
-![](https://user-gold-cdn.xitu.io/2019/3/20/16998709a4e5a8ef?w=1194&h=1041&f=png&s=869548)
+![](imgs/alphazero.png)
 
 可以看到AlaphaGo Zero的算法流程分为：自对弈（利用蒙特卡洛树搜索）N局生成棋谱 ==> 利用生成的棋谱训练网络 ==> 评估新训练的网络
 
-## 性能分析
-对于Python版本的AlphaZero算法，通常受限制于GIL，过程中最耗时间的自对弈阶段无法并行化，所以最直接的优化方式是使用C++这种高性能语言实现底层运算细节，用Python封装。
+## 分析
+
+![](imgs/self_play.png)
+
+对于Python版本的AlphaZero算法，通常受限制于GIL，过程中最耗时间的自对弈阶段（见上图）无法并行化，所以最直接的优化方式是使用C++这种高性能语言实现底层运算细节，用Python封装。
 
 ## 解决方法
 ### 线程池
@@ -25,7 +28,7 @@ AlphaZero算法已经发布了一年多了，GitHub也有各种各样的实现�
 ### Tree Parallelization
 首先分析一下蒙特卡洛树搜索（MCTS）的运行过程：
 
-![](https://user-gold-cdn.xitu.io/2019/3/20/169987aa71efe5e4?w=686&h=203&f=png&s=46149)
+![](imgs/mcts.png)
 
 每执行一步棋子，MCTS要执行M次落子模拟，每次模拟就是一次递归过程，如下：
 
