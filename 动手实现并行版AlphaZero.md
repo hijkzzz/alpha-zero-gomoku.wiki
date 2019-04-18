@@ -5,9 +5,8 @@ AlphaZero算法已经发布了一年多了，GitHub也有各种各样的实现�
 
 ## 一图解密AlphaZero
 首先我们先了解一下AlphaZero算法的原理
->大图链接：https://applied-data.science/static/main/res/alpha_go_zero_cheat_sheet.png
 
-![](imgs/alphazero.png)
+![](https://applied-data.science/static/main/res/alpha_go_zero_cheat_sheet.png)
 
 可以看到AlaphaGo Zero的算法流程分为：自对弈（利用蒙特卡洛树搜索）N局生成棋谱 ==> 利用生成的棋谱训练网络 ==> 评估新训练的网络
 
@@ -62,8 +61,13 @@ AlphaZero算法已经发布了一年多了，GitHub也有各种各样的实现�
 ### SWIG
 最后我们把上述相关的C++代码用SWIG封装成Python接口，以供主程序调用。虽然这会导致一部分性能开销，但是大大提高了开发的效率。
 
-## 效果
+## 测试
 经过测试，并行化后的训练效率至少提升了10倍。简单的计算一下，假设每个MCTS4个线程，同时玩4局游戏，即4x4=16倍，考虑锁和缓冲队列以及Python接口的开销，提升数量级是合理的。此外只要GPU足够强悍，提升线程数还能继续提高性能。最后我用了一天在一块GTX1070上训练了一个标准的15x15的五子棋算法，已足够对碾压普通玩家。
+
+## 可以改进的点
+1. 第一层输入不要加padding，否则神经网络会在边界犯错
+2. C++实现自对弈，因为Python的GIL大大限制了Root并行的性能
+3. MPI多机并行化，彻底异步执行，几天便完全训练一个超强的五子棋AI
 
 ## 参考文献
 1. Mastering the Game of Go without Human Knowledge
