@@ -6,7 +6,7 @@ AlphaZero算法已经发布了一年多了，GitHub也有各种各样的实现�
 ## 一图解密AlphaZero
 首先我们先了解一下AlphaZero算法的原理
 
-![](imgs/alpha_go_zero_cheat_sheet.png)
+![](imgs/alphazero.png)
 
 可以看到AlaphaGo Zero的算法流程分为：自对弈（利用蒙特卡洛树搜索）N局生成棋谱 ==> 利用生成的棋谱训练网络 ==> 评估新训练的网络
 
